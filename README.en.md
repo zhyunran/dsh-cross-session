@@ -1,6 +1,6 @@
 # Send a file to another DSH session
 
-[中文](README.md) · [zhyunran](https://github.com/zhyunran) / `dsh-cross-session` · Source `0.3.0-rc.1` · [MIT](LICENSE) · [Install](#install-or-remove) · [Tests](#tests-and-feedback)
+[中文](README.md) · [zhyunran](https://github.com/zhyunran) / `dsh-cross-session` · Source `0.3.0-rc.1` · [MIT](LICENSE) · [Install](#install-or-remove) · [Tests](#tests-and-feedback) · [Five plugins by task](docs/zhyunran/catalog.en.md)
 
 The poster says **the show starts at 19:00**. A second chat can check it against the schedule. How do you get its exact answer back?
 
@@ -57,3 +57,5 @@ dsh plugin --profile web remove dsh-cross-session
 Please include the host and plugin versions and the step you reached. Keep private chats, attachments, IDs, paths, account details, credentials and raw logs out of public issues. Reproduce with synthetic data.
 
 For an update from a delegated child, see [Parent Message](https://github.com/zhyunran/dsh-subagent-parent-message).
+
+[Try the showtime example and share your result](https://github.com/zhyunran/dsh-cross-session/issues/1)

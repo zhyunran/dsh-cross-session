@@ -1,6 +1,6 @@
 # 跨会话传文件，等对方回话
 
-[English](README.en.md) · [zhyunran](https://github.com/zhyunran) / `dsh-cross-session` · 源码版 `0.3.0-rc.1` · [MIT](LICENSE) · [安装](#安装与移除) · [反馈](#记录与反馈)
+[English](README.en.md) · [zhyunran](https://github.com/zhyunran) / `dsh-cross-session` · 源码版 `0.3.0-rc.1` · [MIT](LICENSE) · [安装](#安装与移除) · [反馈](#记录与反馈) · [按用途选插件](docs/zhyunran/catalog.md)
 
 海报写着 **19:00 开场**。把场次表交给另一个窗口核对，能不能在原窗口直接找到它的回答？
 
@@ -57,3 +57,5 @@ dsh plugin --profile web remove dsh-cross-session
 如果有一步不顺，请写上 DSH 版本、插件版本和卡住的那一步。不要附上真实对话、文件、会话 ID、绝对路径、账号、密钥或完整日志。请用虚构资料重现。
 
 如果只想让直接委派的子代理汇报进度，选 [父子消息](https://github.com/zhyunran/dsh-subagent-parent-message)。
+
+[试一试场次表，告诉我你在哪一步卡住了](https://github.com/zhyunran/dsh-cross-session/issues/1)

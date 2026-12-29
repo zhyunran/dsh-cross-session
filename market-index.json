@@ -1,0 +1,260 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "zhyunran 的 DSH 插件",
+    "en": "DSH plugins by zhyunran"
+  },
+  "description": {
+    "zh": "按用途选一个，先读权限和安装说明。社区维护，每条都指向经过测试的 GitHub 提交。",
+    "en": "Five community projects pinned to tested GitHub commits. Check the permissions and install guide for each plugin."
+  },
+  "plugins": [
+    {
+      "name": "dsh-cross-session",
+      "title": {
+        "zh": "跨会话传文件",
+        "en": "Files between sessions"
+      },
+      "description": {
+        "zh": "在两个独立窗口之间传附件和消息，等待回复、搜索对方的对话原文。默认只连同一工作目录，消息可能触发模型和工具。",
+        "en": "Send files and messages between independent DSH sessions, wait for a reply and search the transcript. Same working directory by default. Messages can trigger a model and tools."
+      },
+      "author": "zhyunran",
+      "homepage": "https://github.com/zhyunran/dsh-cross-session#readme",
+      "repository": {
+        "url": "https://github.com/zhyunran/dsh-cross-session"
+      },
+      "metadata": {
+        "keywords": [
+          "cross-session",
+          "session-messaging",
+          "file-transfer",
+          "attachments",
+          "transcript-search",
+          "跨会话",
+          "传文件",
+          "会话检索",
+          "跨窗口",
+          "跨会话发消息",
+          "会话通信",
+          "传附件",
+          "等待回复",
+          "搜索聊天记录",
+          "session messaging",
+          "file transfer",
+          "cross-session attachments"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.3.0-rc.1",
+          "publishTimestamp": 1798512560,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zhyunran/dsh-cross-session",
+            "commit": "8060ae5adccc590fb917bc8aaffd69525aa53279"
+          },
+          "engines": {
+            "dsh": "0.2.0-rc.2 || 0.2.2-rc.5 || 0.3.0-rc.5 || 0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-session-bundle",
+      "title": {
+        "zh": "把会话和附件打包成 ZIP",
+        "en": "Session export to ZIP"
+      },
+      "description": {
+        "zh": "用 /bundle 导出会话，把当前对话和附件打包，另含展示过的文件。默认不扫描工作目录。分享前请检查内容和路径。",
+        "en": "Export a chat to ZIP with /bundle. Includes a readable Markdown transcript, attachments and presented files. Review contents and paths before sharing."
+      },
+      "author": "zhyunran",
+      "homepage": "https://github.com/zhyunran/dsh-session-bundle#readme",
+      "repository": {
+        "url": "https://github.com/zhyunran/dsh-session-bundle"
+      },
+      "metadata": {
+        "keywords": [
+          "session-export",
+          "zip",
+          "markdown",
+          "attachments",
+          "transcript",
+          "会话导出",
+          "打包",
+          "附件",
+          "会话备份",
+          "导出会话 ZIP",
+          "导出聊天记录",
+          "打包附件",
+          "session export",
+          "export transcript",
+          "chat archive"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1798512563,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zhyunran/dsh-session-bundle",
+            "commit": "630861711c207aa6c28e731e9fbcaaa5c707041d"
+          },
+          "engines": {
+            "dsh": "0.2.0-rc.2 || 0.2.2-rc.5 || 0.3.0-rc.5 || 0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-talk-mode",
+      "title": {
+        "zh": "Talk 纯聊天",
+        "en": "Talk without tools"
+      },
+      "description": {
+        "zh": "新建不调用工具的 Talk 会话，保留模型对话。另有本地历史记录转换工具。模型仍会收到你输入的内容。",
+        "en": "Start a new tool-free chat in DSH. Messages still go to your model. An optional offline converter turns an existing chat export into Markdown."
+      },
+      "author": "zhyunran",
+      "homepage": "https://github.com/zhyunran/dsh-talk-mode#readme",
+      "repository": {
+        "url": "https://github.com/zhyunran/dsh-talk-mode"
+      },
+      "metadata": {
+        "keywords": [
+          "agent-preset",
+          "tool-free",
+          "chat",
+          "chat-history",
+          "markdown",
+          "纯聊天",
+          "不调用工具",
+          "不带工具",
+          "只聊天",
+          "禁用工具",
+          "纯对话",
+          "关闭工具",
+          "tool-free chat",
+          "no tools",
+          "chat history"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.4",
+          "publishTimestamp": 1798512589,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zhyunran/dsh-talk-mode",
+            "commit": "50733c7620f105f5b69fb344f3d2ba7e58c83ece"
+          },
+          "engines": {
+            "dsh": "0.2.0-rc.2 || 0.2.2-rc.5 || 0.3.0-rc.5 || 0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-subagent-parent-message",
+      "title": {
+        "zh": "子代理汇报进度",
+        "en": "Progress from a subagent"
+      },
+      "description": {
+        "zh": "子代理向父会话汇报文字进度，直接父会话可回复尚能继续的子任务。默认通知可能再次调用模型。",
+        "en": "Parent-child messaging for a DSH subagent and its direct parent. Report progress and reply to a continuable child. Delivery can trigger a model call."
+      },
+      "author": "zhyunran",
+      "homepage": "https://github.com/zhyunran/dsh-subagent-parent-message#readme",
+      "repository": {
+        "url": "https://github.com/zhyunran/dsh-subagent-parent-message"
+      },
+      "metadata": {
+        "keywords": [
+          "subagent",
+          "parent-session",
+          "messaging",
+          "workflow",
+          "子代理",
+          "汇报进度",
+          "父会话",
+          "子任务汇报",
+          "向父会话汇报",
+          "子代理消息",
+          "父子通信",
+          "父子会话",
+          "subagent progress",
+          "parent child messaging",
+          "progress report"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.5",
+          "publishTimestamp": 1798512593,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zhyunran/dsh-subagent-parent-message",
+            "commit": "1d6e0d0483879114f898b15a81e54dee6569b823"
+          },
+          "engines": {
+            "dsh": "0.2.0-rc.2 || 0.2.2-rc.5 || 0.3.0-rc.5 || 0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-plan",
+      "title": {
+        "zh": "任务验收清单",
+        "en": "Task checklist with evidence"
+      },
+      "description": {
+        "zh": "用 7–12 项任务清单跟踪长任务，为已完成项记录验收证据。遇到需要人来决定的步骤可暂停。继续执行会消耗模型额度。",
+        "en": "Track a long task with a checklist of 7–12 items, completion criteria and evidence. Pause for a decision. Continuing can use more model tokens."
+      },
+      "author": "zhyunran",
+      "homepage": "https://github.com/zhyunran/dsh-plan#readme",
+      "repository": {
+        "url": "https://github.com/zhyunran/dsh-plan"
+      },
+      "metadata": {
+        "keywords": [
+          "checklist",
+          "task-plan",
+          "workflow",
+          "evidence",
+          "任务清单",
+          "验收",
+          "暂停",
+          "长任务",
+          "任务计划",
+          "任务进度",
+          "验收标准",
+          "验收证据",
+          "task checklist",
+          "completion criteria",
+          "task tracking"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.7.1",
+          "publishTimestamp": 1798512599,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zhyunran/dsh-plan",
+            "commit": "f32f1a9b699210a9c77fe25d6d83a161d8cfef93"
+          },
+          "engines": {
+            "dsh": "0.2.0-rc.2 || 0.2.2-rc.5 || 0.3.0-rc.5 || 0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
