@@ -89,3 +89,16 @@ test('invalid config is rejected instead of silently opening access', () => {
   assert.throws(() => normalizeConfig({ access: 'workspace', maxWaitSeconds: 0 }), (error) => error.code === 'CONFIG_INVALID')
   assert.throws(() => normalizeConfig({ access: 'workspace', defaultWaitSeconds: 100, maxWaitSeconds: 10 }), (error) => error.code === 'CONFIG_INVALID')
 })
+
+test('an unconfigured plugin rejects unrelated working directories and new sessions', () => {
+  for (const config of [normalizeConfig(), normalizeConfig({})]) {
+    assert.equal(config.access, 'workspace')
+    assert.equal(config.allowCreate, false)
+    for (const action of ['read', 'send']) {
+      assert.equal(isAllowed(config, caller, target(), action).ok, true)
+      for (const cwd of [undefined, '', caller.cwd + '-backup', caller.cwd + '/nested']) {
+        assert.equal(isAllowed(config, caller, target({ cwd }), action).ok, false)
+      }
+    }
+  }
+})

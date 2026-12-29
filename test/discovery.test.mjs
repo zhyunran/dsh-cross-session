@@ -13,8 +13,8 @@ function host () {
   ]
   const titles = new Map([
     ['session-A', 'Alpha 主会话'],
-    ['session-B', 'ManageBac 打包要求'],
-    ['session-C', 'ManageBac 发布流程'],
+    ['session-B', 'StagePlan 打包要求'],
+    ['session-C', 'StagePlan 发布流程'],
   ])
   const { ctx } = createHost({ sessions, titles })
   return { ctx }
@@ -38,8 +38,8 @@ test('listSessions returns everything ordered by activity with titles', async ()
 test('resolveSession accepts exact id, bare uuid spelling, and exact title', async () => {
   const { ctx } = host()
   assert.equal((await resolveSession(ctx, 'session-B')).id, 'session-B')
-  assert.equal((await resolveSession(ctx, 'ManageBac 打包要求')).id, 'session-B')
-  assert.equal((await resolveSession(ctx, 'managebac 打包要求')).id, 'session-B')
+  assert.equal((await resolveSession(ctx, 'StagePlan 打包要求')).id, 'session-B')
+  assert.equal((await resolveSession(ctx, 'stageplan 打包要求')).id, 'session-B')
 })
 
 test('resolveSession accepts a unique prefix', async () => {
@@ -49,10 +49,10 @@ test('resolveSession accepts a unique prefix', async () => {
 
 test('resolveSession reports ambiguity instead of guessing', async () => {
   const { ctx } = host()
-  await assert.rejects(resolveSession(ctx, 'ManageBac'), (error) => {
+  await assert.rejects(resolveSession(ctx, 'StagePlan'), (error) => {
     assert.equal(error.code, 'SESSION_AMBIGUOUS')
-    assert.match(error.message, /ManageBac 打包要求/)
-    assert.match(error.message, /ManageBac 发布流程/)
+    assert.match(error.message, /StagePlan 打包要求/)
+    assert.match(error.message, /StagePlan 发布流程/)
     return true
   })
 })
@@ -73,7 +73,7 @@ test('resolveSession reports a helpful miss', async () => {
 
 test('titleOf folds the latest logged title for cold sessions', async () => {
   const { ctx } = host()
-  assert.equal(await titleOf(ctx, 'session-B'), 'ManageBac 打包要求')
+  assert.equal(await titleOf(ctx, 'session-B'), 'StagePlan 打包要求')
   assert.equal(await titleOf(ctx, 'session-unknown'), '')
 })
 

@@ -28,15 +28,15 @@ const defaultSessions = () => [
 
 const defaultTitles = () => new Map([
   ['session-A', 'Alpha 主会话'],
-  ['session-B', 'ManageBac 打包要求'],
-  ['session-C', 'ManageBac 发布流程'],
+  ['session-B', 'StagePlan 打包要求'],
+  ['session-C', 'StagePlan 发布流程'],
 ])
 
 test('cross_session_list hides self, subagents and blank sessions by default', async () => {
   const { byName, exec } = build({ sessions: defaultSessions(), titles: defaultTitles() })
   const value = await byName.get('cross_session_list').execute({}, exec)
   assert.deepEqual(value.sessions.map((item) => item.id), ['session-B', 'session-C'])
-  assert.equal(value.sessions[0].title, 'ManageBac 打包要求')
+  assert.equal(value.sessions[0].title, 'StagePlan 打包要求')
   assert.equal(value.hidden, 3)
 })
 
@@ -51,7 +51,7 @@ test('cross_session_list filters by query and can include self', async () => {
 
 test('cross_session_send delivers an attributed, durable message', async () => {
   const host = build({ sessions: defaultSessions(), titles: defaultTitles() })
-  const value = await host.byName.get('cross_session_send').execute({ to: 'ManageBac 打包要求', message: '沿用它原来的验收标准' }, host.exec)
+  const value = await host.byName.get('cross_session_send').execute({ to: 'StagePlan 打包要求', message: '沿用它原来的验收标准' }, host.exec)
   assert.equal(value.deliveries.length, 1)
   assert.equal(value.deliveries[0].ok, true)
   assert.equal(value.deliveries[0].resumed, true)
@@ -135,7 +135,7 @@ test('cross_session_send honours mode=steer', async () => {
 
 test('cross_session_read returns the original transcript with after_seq and tools', async () => {
   const eventsById = new Map([['session-B', [
-    titleEvent(0, 'ManageBac 打包要求'),
+    titleEvent(0, 'StagePlan 打包要求'),
     userEvent(1, '要求：保持 5.1'),
     assistantEvent(2, '明白', { toolCalls: [{ id: 'c1', name: 'read', arguments: '{"path":"x"}' }] }),
     toolResultEvent(3, 'c1', 'x content'),
@@ -143,7 +143,7 @@ test('cross_session_read returns the original transcript with after_seq and tool
   ]]])
   const host = build({ sessions: defaultSessions(), titles: defaultTitles(), eventsById })
   const tools = await host.byName.get('cross_session_read').execute({ session: 'session-B', include_tools: true }, host.exec)
-  assert.equal(tools.session.title, 'ManageBac 打包要求')
+  assert.equal(tools.session.title, 'StagePlan 打包要求')
   assert.equal(tools.lastSeq, 4)
   assert.deepEqual(tools.entries.map((entry) => entry.role), ['user', 'assistant', 'tool', 'assistant'])
   assert.match(tools.entries[0].text, /保持 5\.1/)
@@ -208,4 +208,54 @@ test('delegated subagent callers are refused', async () => {
   for (const name of ['cross_session_list', 'cross_session_read', 'cross_session_search', 'cross_session_wait', 'cross_session_send']) {
     await assert.rejects(host.byName.get(name).execute({ to: 'session-B', session: 'session-B', sessions: 'session-B', query: 'x' }, { agent: child }), (error) => error.code === 'SUBAGENT_CALLER')
   }
+})
+
+
+test('the peer header identifies the actual attachments without sender directories', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'attachment-inventory-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const names = ['场次表.txt', 'note[2].txt']
+  const files = names.map(n => path.join(dir, n))
+  await writeFile(files[0], '小剧场 · 周六\n入场 19:00\n开场 19:30\n')
+  await writeFile(files[1], 'Review')
+  const host = build({ sessions: defaultSessions(), titles: defaultTitles() })
+  await host.byName.get('cross_session_send').execute({ to: 'session-B', files }, host.exec)
+  const { content } = host.ctx.get('agents').get('session-B').calls[0].message
+  const text = content[0].text
+  assert.ok(text.includes('附件 / Files (2)'))
+  assert.ok(text.includes('「场次表.txt」 (46 B)'))
+  assert.ok(text.includes('「note·2·.txt」 (6 B)'))
+  assert.ok(!text.includes(dir))
+  assert.deepEqual(content.filter(b => b.type === 'file').map(b => b.attachment.name), names)
+})
+
+test('text-only and header-disabled deliveries remain unchanged', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'attachment-minimal-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const file = path.join(dir, 'small.txt')
+  await writeFile(file, '')
+  const host = build({ sessions: defaultSessions(), titles: defaultTitles() })
+  await host.byName.get('cross_session_send').execute({ to: 'session-B', message: 'hello' }, host.exec)
+  const m = host.ctx.get('agents').get('session-B').calls[0].message
+  assert.ok(!m.content[0].text.includes('附件 / Files'))
+  assert.equal(m.content[1].text, 'hello')
+  const plain = build({ sessions: defaultSessions(), titles: defaultTitles(), config: { access: 'all', includeHeader: false } })
+  await plain.byName.get('cross_session_send').execute({ to: 'session-B', files: [file] }, plain.exec)
+  const bare = plain.ctx.get('agents').get('session-B').calls[0].message
+  assert.deepEqual(bare.content.map(b => b.type), ['file'])
+})
+
+test('the inventory remains one line and bounds visible long file names', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'attachment-bounds-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const name = 'x'.repeat(84) + '\u2028label.txt'
+  const file = path.join(dir, name)
+  await writeFile(file, 'abc')
+  const host = build({ sessions: defaultSessions(), titles: defaultTitles() })
+  await host.byName.get('cross_session_send').execute({ to: 'session-B', message: 'test', files: [file] }, host.exec)
+  const message = host.ctx.get('agents').get('session-B').calls[0].message
+  const line = message.content[0].text.split('\n').find(s => s.includes('附件 / Files'))
+  assert.ok(line.includes('…') && line.includes('label.txt') && !line.includes('\u2028'))
+  assert.ok(line.length < 130)
+  assert.equal(message.content.at(-1).attachment.name, name)
 })

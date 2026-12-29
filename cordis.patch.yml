@@ -1,20 +1,11 @@
-# dsh-cross-session — insert this bundle into a DSH profile.
-#
-# Default policy: any top-level session in this profile may message and read any
-# other top-level session. Tighten it in your own profile layer, e.g.
-#
-#   - id: dsh-cross-session
-#     config:
-#       access: workspace          # all | workspace | allowlist
-#       allowlist: []              # session ids / titles / "cwd:<path>"
-#       denylist: []               # never visible or addressable
-#
+# For trusted peers sharing the same working directory within this DSH profile.
+# Reading and messaging are enabled; a message can start a real agent turn.
+# A working-directory match does not sandbox file access or model permissions.
+# Review a profile's overrides before upgrading. Never give untrusted sessions access.
 - insert:
     - id: dsh-cross-session
       name: dsh-cross-session
       config:
-        access: all
-        # Creating a blank top-level session is opt-in in code (safe default);
-        # this deployment patch enables it explicitly.
-        allowCreate: true
+        access: workspace
+        allowCreate: false
         maxCreatePerMinute: 5

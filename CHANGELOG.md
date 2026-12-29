@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0-rc.1 (source)
+
+- **Upgrade note.** The bundled policy now limits peers to the same working directory and disables creation by default. Check profile overrides before upgrading. No existing sessions or files are migrated.
+- Show a bounded list of file names and sizes in the message header. Preserve the original attachments even when a client cannot preview their blocks.
+- Test matching folders, unrelated folders, child directories and missing paths.
+- Document supported DSH versions, a reproducible example, removal and feedback steps in Chinese and English.
+
 All notable changes that affect users of this plugin.
 
 ## 0.2.1 — 2026-11-15
