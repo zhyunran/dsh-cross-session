@@ -1,0 +1,34 @@
+name: 试用反馈 · Tryout
+description: 用一个虚构例子，告诉维护者哪一步需要改进。Share one reproducible step.
+title: "[试用] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢试用。这里完全公开。请只写软件版本和虚构示例的现象，不要上传文件、真实对话、日志、用户目录、账号或密钥。
+        Public form. Use synthetic examples only. Omit files, logs, real conversations, user paths and credentials.
+  - type: input
+    id: versions
+    attributes:
+      label: DSH 与插件版本 / Versions
+      description: 可写系统、Web 或 Desktop 和安装来源。Do not paste local paths.
+    validations:
+      required: true
+  - type: dropdown
+    id: step
+    attributes:
+      label: 进行到哪一步 / Step
+      options:
+        - 搜索与识别 / Discovery
+        - 安装与启动 / Setup
+        - 示例试用 / Example
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期待看到什么，实际发生了什么 / Expected and actual result
+      description: 请用虚构数据写出最短复现步骤。Give short steps with made-up data.
+    validations:
+      required: true
